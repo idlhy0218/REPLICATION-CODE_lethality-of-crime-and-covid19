@@ -37,7 +37,7 @@ basefolder <- "C:/Users/User/OneDrive/Github Desktop/REPLICATION-CODE_lethality-
 
 process_year_data <- function(year) {
   cat("Processing year:", year, "\n")
-  dat <- read_rds(paste0(basefolder, "Data/CDC mortality_2016_2022/cleaned_data(", year, ")_260218.rds"))
+  dat <- read_rds(sprintf("E:/1. Data/CDC Causes of Death Microdata (2003-2024)/Microdata/mcod%d.rds", year))
   dat <- dat %>%
     mutate(icd_chapter_d = case_when(
       str_detect(icd10, "^X9[3-5]")                                  ~ "homicide_gun",
